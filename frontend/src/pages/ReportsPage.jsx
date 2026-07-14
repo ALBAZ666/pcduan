@@ -70,7 +70,7 @@ export default function ReportsPage() {
     if (status === 'published') {
       return <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium text-success bg-success-bg whitespace-nowrap">已发布</span>
     }
-    return <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium text-warning bg-warning-bg">草稿</span>
+    return <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium text-warning bg-warning-bg whitespace-nowrap">草稿</span>
   }
 
   // 生成摘要
@@ -186,8 +186,8 @@ export default function ReportsPage() {
                 ) : (
                   reports.map((r) => (
                     <tr key={r.id} className="border-t hover:bg-gray-50 transition-colors" style={{ borderColor: 'var(--color-border-900)' }}>
-                      <td className="px-5 py-4 text-sm font-medium text-text-50">{r.date}</td>
-                      <td className="px-5 py-4 text-sm text-text-400">{getSummary(r)}</td>
+                      <td className="px-5 py-4 text-sm font-medium text-text-50 whitespace-nowrap">{r.date}</td>
+                      <td className="px-5 py-4 text-sm text-text-400 max-w-[300px] truncate">{getSummary(r)}</td>
                       <td className="px-5 py-4">{statusBadge(r.status)}</td>
                       <td className="px-5 py-4 text-right">
                         <div className="flex items-center justify-end gap-2">
