@@ -1,0 +1,22 @@
+# 后端
+__pycache__/
+*.pyc
+*.db
+env/
+venv/
+.venv/
+uploads/*
+!uploads/.gitkeep
+.idea/
+.vscode/
+
+# 前端
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# 系统
+.DS_Store
+*.suo
+*.sw?
