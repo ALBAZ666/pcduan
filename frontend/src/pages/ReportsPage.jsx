@@ -121,25 +121,35 @@ export default function ReportsPage() {
             {/* Start Date */}
             <div>
               <label className="block text-xs font-medium mb-1.5 text-text-300">开始日期</label>
-              <input
-                type="date"
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                className="px-3 py-2 rounded-lg text-sm outline-none border"
-                style={{ backgroundColor: 'var(--color-warm-gray)', color: 'var(--color-text-50)', borderColor: 'var(--color-border-900)' }}
-              />
+              <div className="relative inline-block">
+                {!startDate && (
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-text-400 pointer-events-none">年/月/日</span>
+                )}
+                <input
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="px-3 py-2 rounded-lg text-sm outline-none border"
+                  style={{ backgroundColor: 'var(--color-warm-gray)', color: startDate ? 'var(--color-text-50)' : 'transparent', borderColor: 'var(--color-border-900)' }}
+                />
+              </div>
             </div>
 
             {/* End Date */}
             <div>
               <label className="block text-xs font-medium mb-1.5 text-text-300">结束日期</label>
-              <input
-                type="date"
-                value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
-                className="px-3 py-2 rounded-lg text-sm outline-none border"
-                style={{ backgroundColor: 'var(--color-warm-gray)', color: 'var(--color-text-50)', borderColor: 'var(--color-border-900)' }}
-              />
+              <div className="relative inline-block">
+                {!endDate && (
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-text-400 pointer-events-none">年/月/日</span>
+                )}
+                <input
+                  type="date"
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  className="px-3 py-2 rounded-lg text-sm outline-none border"
+                  style={{ backgroundColor: 'var(--color-warm-gray)', color: endDate ? 'var(--color-text-50)' : 'transparent', borderColor: 'var(--color-border-900)' }}
+                />
+              </div>
             </div>
 
             {/* Buttons */}
